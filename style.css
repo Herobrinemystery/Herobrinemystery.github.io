@@ -1,0 +1,113 @@
+/* 基本排版與配色 */
+:root {
+  --bg: #1e1e2f;
+  --card-bg: #2a2a3d;
+  --primary: #9b59b6;
+  --secondary: #e67e22;
+  --text: #f0f0f0;
+  --accent: #f1c40f;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  max-width: 420px;
+  width: 90%;
+  text-align: center;
+  padding: 1.5rem;
+}
+
+.title {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  color: var(--accent);
+  animation: fadeIn 0.8s ease-out;
+}
+
+.intro {
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+  opacity: 0.85;
+}
+
+/* 按鈕樣式 */
+.btn {
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  transition: transform 0.2s, background-color 0.3s;
+}
+
+.btn.primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn.secondary {
+  background: var(--secondary);
+  color: #fff;
+  margin-top: 1rem;
+}
+
+/* 按鈕 hover 效果 */
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+/* 結果區塊 */
+.result {
+  margin-top: 2rem;
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 1.2rem;
+  animation: slideUp 0.5s ease-out;
+}
+
+.fortune-type {
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+  color: var(--accent);
+}
+
+.fortune-desc,
+.fortune-end {
+  margin-bottom: 0.5rem;
+}
+
+/* 隱藏/顯示 */
+.hidden {
+  display: none;
+}
+
+/* 動畫 */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 手機適配 */
+@media (max-width: 480px) {
+  .title { font-size: 1.8rem; }
+  .btn { width: 100%; }
+}
